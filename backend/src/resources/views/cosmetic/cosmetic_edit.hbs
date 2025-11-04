@@ -1,0 +1,107 @@
+<div>
+    <form id="editProductForm" class="p-4 bg-light shadow-lg rounded" method="post"
+        action="/cosmetic/{{cosmetic._id}}?_method=PUT">
+        <h2 class=" text-center mb-4">Edit Product</h2>
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" placeholder="Enter product title"
+                value="{{cosmetic.title}}" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input type="text" name="category" class="form-control" placeholder="Category (comma separated)"
+                value="{{cosmetic.category}}" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tags</label>
+            <input type="text" name="tags" class="form-control" placeholder="Tags (comma separated)"
+                value="{{cosmetic.tags}}" />
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Price</label>
+                <input type="text" name="price" class="form-control" placeholder="Enter price"
+                    value="{{cosmetic.price}}" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Sale Price</label>
+                <input type="text" name="salePrice" class="form-control" placeholder="Enter sale price"
+                    value="{{cosmetic.salePrice}}" />
+            </div>
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" name="onSale" class="form-check-input" id="onSaleCheck" value="true" {{#if
+                cosmetic.onSale}}checked{{/if}} />
+
+            <label class="form-check-label" for="onSaleCheck">On Sale</label>
+
+
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Color</label>
+            <input type="text" name="color" class="form-control" placeholder="Enter color" value="{{cosmetic.color}}" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Image URL</label>
+            <input type="text" name="image" class="form-control" placeholder="Enter url of the image"
+                value="{{cosmetic.image}}" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Brand</label>
+            <input type="text" name="brand" class="form-control" placeholder="Enter brand" value="{{cosmetic.brand}}" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Country</label>
+            <input type="text" name="country" class="form-control" placeholder="Enter country"
+                value="{{cosmetic.country}}" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Feature</label>
+            <input type="text" name="feature" class="form-control" placeholder="Enter feature"
+                value="{{cosmetic.feature}}" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" style="height: 200px;"
+                placeholder="Enter description">{{cosmetic.description}}</textarea>
+        </div>
+
+
+
+        <button type="submit" class="btn btn-primary w-100 " id="submitBtn">Edit Product</button>
+    </form>
+
+</div>
+<script>
+    document.getElementById("editProductForm").addEventListener("submit", function (event) {
+        const formData = new FormData(this);
+
+        // Đảm bảo chỉ có 1 giá trị 'onSale' duy nhất
+        formData.delete("onSale");
+        formData.append("onSale", document.getElementById("onSaleCheck").checked.toString());
+
+        console.log("Updated FormData:", Object.fromEntries(formData)); // Debug
+
+        fetch(this.action, {
+            method: this.method,
+            body: formData,
+        }).then(response => {
+            if (response.ok) {
+                console.log("Update successful");
+            } else {
+                console.error("Update failed");
+            }
+        }).catch(error => console.error("Error:", error));
+    });
+
+</script>

@@ -1,0 +1,58 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "pretty": "lint-staged",
+    "watch": "sass src/resources/sass -o src/public/css --watch"
+  },
+  "keywords": [
+    "nodejs",
+    "my_pham"
+  ],
+  "lint-staged": {
+    "src/**/*.{js,json,scss}": "prettier --single-quote --trailing-comma all --write --tab-width 4"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@faker-js/faker": "^9.4.0",
+    "bcrypt": "^5.1.1",
+    "chart.js": "^4.4.8",
+    "cloudinary": "^2.5.1",
+    "connect-mongo": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-handlebars": "^8.0.1",
+    "express-session": "^1.18.1",
+    "husky": "^9.1.7",
+    "jsonwebtoken": "^9.0.2",
+    "lint-staged": "^15.3.0",
+    "method-override": "^3.0.0",
+    "moment": "^2.30.1",
+    "mongoose": "^8.9.3",
+    "mongoose-delete": "^1.0.2",
+    "mongoose-sequence": "^6.0.1",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemon": "^3.1.9",
+    "prettier": "^3.4.2",
+    "razorpay": "^2.9.5",
+    "sass": "^1.89.1",
+    "short-unique-id": "^5.2.0",
+    "slugify": "^1.6.6",
+    "stripe": "^17.5.0",
+    "validator": "^13.12.0",
+    "xlsx": "^0.18.5"
+  }
+}

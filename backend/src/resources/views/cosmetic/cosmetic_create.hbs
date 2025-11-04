@@ -1,0 +1,114 @@
+{{!-- Add Product Page using Handlebars and Bootstrap --}}
+
+<div>
+    <form id="addProductForm" class="p-4 bg-light shadow-lg rounded" method="post" action="/cosmetic/store">
+        <h2 class="text-center mb-4">Add New Product</h2>
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" placeholder="Enter product title" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input type="text" name="category" class="form-control" placeholder="Category (comma separated)" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tags</label>
+            <input type="text" name="tags" class="form-control" placeholder="Tags (comma separated)" />
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Price</label>
+                <input type="text" name="price" class="form-control" placeholder="Enter price" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Sale Price</label>
+                <input type="text" name="salePrice" class="form-control" placeholder="Enter sale price" />
+            </div>
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" name="onSale" class="form-check-input" id="onSaleCheck" value="true" />
+            <label class="form-check-label" for="onSaleCheck">On Sale</label>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Color</label>
+            <input type="text" name="color" class="form-control" placeholder="Enter color" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Image URL</label>
+            <input type="text" name="image" class="form-control" placeholder="Enter url of the image" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Brand</label>
+            <input type="text" name="brand" class="form-control" placeholder="Enter brand" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Country</label>
+            <input type="text" name="country" class="form-control" placeholder="Enter country" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Feature</label>
+            <input type="text" name="feature" class="form-control" placeholder="Enter feature" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" placeholder="Enter description"></textarea>
+        </div>
+
+
+
+        <button type="submit" class="btn btn-primary w-100" id="submitBtn">Add Product</button>
+    </form>
+
+</div>
+<script>
+    document.getElementById("addProductForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const formData = new FormData(this);
+        const product = {};
+
+        // Lấy giá trị của checkbox onSale
+        product["onSale"] = document.getElementById("onSaleCheck").checked;
+        console.log("Checkbox onSale:", product["onSale"]); // Debug giá trị checkbox
+
+        formData.forEach((value, key) => {
+            if (key === "tags" || key === "category") {
+                // Chia tách bằng dấu phẩy, loại bỏ khoảng trắng thừa, loại bỏ phần tử rỗng
+                product[key] = value.split(',').map(item => item.trim()).filter(item => item !== "");
+            } else {
+                product[key] = value;
+            }
+        });
+
+        console.log("New Product Data:", product); // Debug toàn bộ dữ liệu
+
+        // Gửi dữ liệu qua fetch API thay vì submit form trực tiếp
+        fetch(this.action, {
+            method: this.method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(product),
+        })
+            .then(response => {
+                if (response.ok) {
+                    console.log("Product added successfully!");
+                    window.location.reload(); // Reload lại trang sau khi thêm thành công
+                } else {
+                    console.error("Failed to add product.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    });
+
+
+
+
+</script>
